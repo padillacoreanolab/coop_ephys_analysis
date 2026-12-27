@@ -1,6 +1,28 @@
 """LFP helpers for coop_ephys_analysis."""
 
+from .event_raw import (
+    calculate_event_raw,
+    calculate_event_raw_power,
+    calculate_event_raw_coherence,
+    plot_event_raw_spectrogram,
+    plot_event_raw_traces,
+    export_event_raw_trialwise_csv,
+    export_event_raw_power_trialwise_csv,
+    export_event_raw_coherence_trialwise_csv,
+    validate_event_raw_csv,
+)
+
 from .baseline import (
+    calculate_event_baseline_power_db,
+    plot_baselined_event_average_spectrogram_db,
+    plot_baselined_event_average_traces_db,
+    export_event_baseline_power_db_trialwise_csv,
+
+    calculate_event_baseline_coherence,
+    plot_baselined_event_average_coherence_spectrogram,
+    plot_baselined_event_average_coherence_traces,
+    export_event_baseline_coherence_trialwise_csv,
+
     calculate_event_baseline_power,
     export_event_baseline_csv,
     export_event_baseline_trialwise_csv,
@@ -33,6 +55,25 @@ from .processing import (
 )
 
 __all__ = [
+    "calculate_event_raw",
+    "calculate_event_raw_power",
+    "calculate_event_raw_coherence",
+    "plot_event_raw_spectrogram",
+    "plot_event_raw_traces",
+    "export_event_raw_trialwise_csv",
+    "export_event_raw_power_trialwise_csv",
+    "export_event_raw_coherence_trialwise_csv",
+    "validate_event_raw_csv",
+    "calculate_event_baseline_power_db",
+    "plot_baselined_event_average_spectrogram_db",
+    "plot_baselined_event_average_traces_db",
+    "export_event_baseline_power_db_trialwise_csv",
+
+    "calculate_event_baseline_coherence",
+    "plot_baselined_event_average_coherence_spectrogram",
+    "plot_baselined_event_average_coherence_traces",
+    "export_event_baseline_coherence_trialwise_csv",
+
     "calculate_event_baseline_power",
     "export_event_baseline_csv",
     "export_event_baseline_trialwise_csv",

@@ -238,10 +238,10 @@ class EventBaselineTests(unittest.TestCase):
             freq_cols = [c for c in loaded if c.startswith("freq_")]
             self.assertEqual(freq_cols, [f"freq_{i:03d}_{f}_Hz" for i, f in enumerate(range(4, 9), 1)])
             expected = points.pivot(index=["trial_id", "relative_time_s", "region"], columns="frequency_hz", values="zscore")
-            actual = loaded.rename(columns={"feature": "region"}).set_index(["trial_id", "relative_time_s", "region"])[freq_cols]
+            actual = loaded.query("value_type == 'zscore'").rename(columns={"feature": "region"}).set_index(["trial_id", "relative_time_s", "region"])[freq_cols]
             self.assertEqual(len(actual), len(expected))
             np.testing.assert_array_equal(actual.to_numpy(), expected.to_numpy())
-            self.assertTrue(loaded.loc[(loaded.trial_id == first_trial) & (loaded.feature == "BLA"), freq_cols].isna().all().all())
+            self.assertTrue(loaded.loc[(loaded.trial_id == first_trial) & (loaded.feature == "BLA") & loaded.value_type.eq("zscore"), freq_cols].isna().all().all())
             self.assertEqual((actual.to_numpy() == 0).sum(), 1)
             with self.assertRaises(FileExistsError):
                 export_event_baseline_trialwise_csv(result, path)
@@ -262,7 +262,7 @@ class EventBaselineTests(unittest.TestCase):
             loaded = pd.read_csv(path, float_precision="round_trip")
             self.assertEqual(set(loaded.selection), {"first", "second"})
             freq_cols = [c for c in loaded if c.startswith("freq_")]
-            rec = loaded.query("selection == 'first'").groupby(["rec_file", "feature", "relative_time_s"])[freq_cols].mean()
+            rec = loaded.query("selection == 'first' and value_type == 'zscore'").groupby(["rec_file", "feature", "relative_time_s"])[freq_cols].mean()
             heatmap = rec.groupby(["feature", "relative_time_s"]).mean()
             expected_heatmap = result["tables"]["group_spectrograms"].pivot(index=["region", "relative_time_s"], columns="frequency_hz", values="mean_z")
             np.testing.assert_allclose(heatmap, expected_heatmap)
